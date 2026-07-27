@@ -2,6 +2,8 @@ import { Sequelize } from 'sequelize-typescript'
 import dotenv from 'dotenv'
 dotenv.config()
 
+import { Budget } from '../models/Budget.js'
+
 const dbURL = process.env.DATABASE_URL
 
 if(!dbURL){
@@ -9,6 +11,7 @@ if(!dbURL){
 }
 
 export const db = new Sequelize( dbURL ,{
+  models: [Budget],
   dialectOptions: {
     ssl: {
       require: false
