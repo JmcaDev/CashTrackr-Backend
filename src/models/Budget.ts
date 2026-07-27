@@ -1,4 +1,5 @@
-import { Table, Column, DataType, HasMany, BelongsTo, ForeignKey, Model } from 'sequelize-typescript'
+import { Table, Column, DataType, HasMany, Model } from 'sequelize-typescript'
+import { Expense } from './Expense.js'
 
 @Table({
   tableName: 'budgets'
@@ -14,4 +15,10 @@ export class Budget extends Model {
     type: DataType.DECIMAL
   })
   declare amount: number
+
+  @HasMany(() => Expense, {
+    onUpdate: 'CASCADE',
+    onDelete: 'CASCADE'
+  })
+  declare expenses: Expense[]
 }
