@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 import { Budget } from '../models/Budget.js'
+import { Expense } from '../models/Expense.js'
 
 const dbURL = process.env.DATABASE_URL
 
@@ -11,7 +12,7 @@ if(!dbURL){
 }
 
 export const db = new Sequelize( dbURL ,{
-  models: [Budget],
+  models: [Budget, Expense],
   dialectOptions: {
     ssl: {
       require: false

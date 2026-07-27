@@ -1,5 +1,6 @@
 import { Request, Response } from 'express'
 import { Budget } from '../models/Budget.js'
+import { Expense } from '../models/Expense.js'
 
 
 export class BudgetController {
@@ -27,17 +28,20 @@ export class BudgetController {
     }
   }
 
-  static getById = async (req: Request<{id: string}>, res: Response<any, {budget: Budget}>) => {
-    return res.status(200).json(res.locals.budget)
+  static getById = async (req: Request, res: Response<any, {budget: Budget}>) => {
+    const budget = await Budget.findByPk(res.locals.budget.id, {
+      include: [Expense]
+    })
+    res.status(200).json(budget)
   }
 
-  static update = async (req: Request<{id: string}>, res: Response<any, {budget: Budget}>) => {
+  static update = async (req: Request, res: Response<any, {budget: Budget}>) => {
     const budget = res.locals.budget
     await budget.update(req.body)
     res.json('Presupuesto actualizado correctamente')
   }
 
-  static delete = async (req: Request<{id: string}>, res: Response<any, {budget: Budget}>) => {
+  static delete = async (req: Request, res: Response<any, {budget: Budget}>) => {
     const budget = res.locals.budget
     await budget.destroy()
     return res.json('Presupuesto eliminado correctamente')
