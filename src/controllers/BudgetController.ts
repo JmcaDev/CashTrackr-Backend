@@ -1,16 +1,19 @@
 import { Request, Response } from 'express'
 import { Budget } from '../models/Budget.js'
 import { Expense } from '../models/Expense.js'
+import { User } from '../models/User.js'
 
 
 export class BudgetController {
-  static getAll = async (req: Request, res: Response) => {
+  static getAll = async (req: Request, res: Response<any, {user: User}>) => {
     try {
       const budgets = await Budget.findAll({
         order: [
           ['createdAt', 'DESC']
-        ]
-        //todo: filtrar por el usuario
+        ],
+        where: {
+          userId: res.locals.user.id
+        }
       })
       res.status(200).json(budgets)
     } catch (error) {
@@ -18,9 +21,10 @@ export class BudgetController {
     }
   }
 
-  static create = async (req: Request, res: Response) => {
+  static create = async (req: Request, res: Response<any, {user: User}>) => {
     try {
       const budget = new Budget(req.body)
+      budget.userId = res.locals.user.id
       await budget.save()
       res.status(201).json('Presupuesto creado correctamente')
     } catch (error) {
@@ -28,7 +32,7 @@ export class BudgetController {
     }
   }
 
-  static getById = async (req: Request, res: Response<any, {budget: Budget}>) => {
+  static getById = async (req: Request, res: Response<any, {budget: Budget, user: User}>) => {
     const budget = await Budget.findByPk(res.locals.budget.id, {
       include: [Expense]
     })
