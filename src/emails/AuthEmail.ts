@@ -20,4 +20,18 @@ export class AuthEmail {
 
     console.log('Mensaje enviado', email.messageId)
   }
+
+  static sendPasswordResetToken = async (user: EmailType) => {
+    const email = await transport.sendMail({
+      from: 'CashTrackr <admin@cashtrackr.com>',
+      to: user.email,
+      subject: 'CashTrackr - Reestablecer tu contraseña',
+      html: `<p>Hola: ${user.name}, has solicitado reestablecer tu password</p>
+        <p>Visita el siguiente enlace:</p>
+        <a href="#">Reestablecer contraseña</a>
+        <p>e ingresa el código: <b>${user.token}</b></p>`
+    })
+
+    console.log('Mensaje enviado', email.messageId)
+  }
 }

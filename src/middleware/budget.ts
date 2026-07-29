@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction, RequestParamHandler } from "express";
 import { body, param, validationResult } from "express-validator";
 import { Budget } from "../models/Budget.js";
+import { User } from "../models/User.js";
+import { getBudgetContext } from "../utils/context.js";
 
 export const validateBudgetId = async (req: Request, res: Response, next: NextFunction) => {
   await param('budgetId')
@@ -38,4 +40,15 @@ export const validateBudgetInput = async (req: Request, res: Response, next: Nex
     .custom((value) => value > 0).withMessage('El presupuesto debe ser mayor a 0')
     .run(req)
   next();
+}
+
+export const hasAccess = async (req: Request, res: Response, next: NextFunction) => {
+  const { budget, user } = getBudgetContext(res)
+
+  if(budget.userId !== user.id){
+    const error = new Error('Acción no válida')
+    return res.status(401).json({error: error.message})
+  }
+
+  next()
 }
