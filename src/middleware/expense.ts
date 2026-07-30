@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction, RequestParamHandler } from "express";
 import { body, param } from "express-validator";
 import { Expense } from "../models/Expense.js";
+import { getBudgetContext } from "../utils/context.js";
 
 export const validateExpensetInput = async (req: Request, res: Response, next: NextFunction) => {
   await body('name')
@@ -25,10 +26,16 @@ export const validateExpenseId = async (req: Request, res: Response, next: NextF
 
 export const validateExpenseExists: RequestParamHandler = async (req: Request, res: Response, next: NextFunction, expenseId: string) => {
   try {
+    const { budget } = getBudgetContext(res)
     const expense = await Expense.findByPk(expenseId);
 
     if (!expense) {
       const error = new Error("Gasto no encontrado");
+      return res.status(404).json({ error: error.message });
+    }
+
+    if(expense.budgetId !== budget.id){
+      const error = new Error("Acción no válida");
       return res.status(404).json({ error: error.message });
     }
 

@@ -17,5 +17,6 @@ export const db = new Sequelize( dbURL ,{
     ssl: {
       require: false
     }
-  }
+  },
+  logging: false
 })

@@ -1,5 +1,6 @@
 import { Table, Column, Model, DataType, HasMany, Default, Unique, AllowNull } from 'sequelize-typescript'
-import { Budget } from './Budget.js'
+import type { Budget } from './Budget.js'
+import { Budget as BudgetModel } from './Budget.js'
 
 @Table({
   tableName: 'users'
@@ -36,7 +37,7 @@ export class User extends Model{
   })
   declare confirmed: boolean
 
-  @HasMany(() => Budget, {
+  @HasMany(() => BudgetModel, {
     onUpdate: 'CASCADE',
     onDelete: 'CASCADE'
   })

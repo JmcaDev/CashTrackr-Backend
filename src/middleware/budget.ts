@@ -42,12 +42,12 @@ export const validateBudgetInput = async (req: Request, res: Response, next: Nex
   next();
 }
 
-export const hasAccess = async (req: Request, res: Response, next: NextFunction) => {
+export const hasAccess: RequestParamHandler = async (req: Request, res: Response, next: NextFunction) => {
   const { budget, user } = getBudgetContext(res)
 
   if(budget.userId !== user.id){
     const error = new Error('Acción no válida')
-    return res.status(401).json({error: error.message})
+    return res.status(403).json({error: error.message})
   }
 
   next()
