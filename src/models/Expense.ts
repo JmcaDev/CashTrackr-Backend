@@ -1,5 +1,6 @@
 import { Table, Column, Model, DataType, ForeignKey, BelongsTo, AllowNull } from 'sequelize-typescript'
-import { Budget } from './Budget.js'
+import { Budget as BudgetModel } from './Budget.js'
+import type { Budget } from './Budget.js'
 
 @Table({
   tableName: 'expenses'
@@ -18,9 +19,12 @@ export class Expense extends Model {
   })
   declare amount: number
 
-  @ForeignKey(() => Budget)
+  @ForeignKey(() => BudgetModel)
+  @Column({
+    type: DataType.INTEGER
+  })
   declare budgetId: number
 
-  @BelongsTo(() => Budget)
+  @BelongsTo(() => BudgetModel)
   declare budget: Budget
 }

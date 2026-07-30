@@ -11,7 +11,7 @@ router.use(limiter)
 router.post('/register',
   body('name').notEmpty().withMessage('El nombre no puede ir vacio'),
   body('password').isLength({min: 8}).withMessage('La contraseña es muy corta, mínimo son 8 caracteres'),
-  body('email').isEmail().withMessage('Email no válido'),
+  body('email').isEmail().toLowerCase().trim().withMessage('Email no válido'),
   handleInputErrors, 
   AuthController.register
 )
@@ -26,14 +26,14 @@ router.post('/confirm-account',
 )
 
 router.post('/login',
-  body('email').isEmail().withMessage('Email no válido'),
+  body('email').isEmail().toLowerCase().trim().withMessage('Email no válido'),
   body('password').notEmpty().withMessage('La contraseña es obligatorio'),
   handleInputErrors,
   AuthController.login
 )
 
 router.post('/forgot-password',
-  body('email').isEmail().withMessage('Email no válido'),
+  body('email').isEmail().toLowerCase().trim().withMessage('Email no válido'),
   handleInputErrors,
   AuthController.forgotPassword
 )
@@ -65,7 +65,7 @@ router.get('/user',
 router.post('/update-password',
   authenticate,
   body('current_password').notEmpty().withMessage('La contraseña actual es obligatorio'),
-  body('new_password').isLength({min: 8}).withMessage('La contraseña es muy corta, mínimo son 8 caracteres'),
+  body('new_password').isLength({min: 8}).withMessage('La contraseña nueva es muy corta, mínimo son 8 caracteres'),
   handleInputErrors,
   AuthController.updateCurrentUserPassword
 )

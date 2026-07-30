@@ -1,17 +1,22 @@
 {
   "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
     "outDir": "./dist",
-    "rootDir": "./src",
-    "lib": ["ESNext"],
-    "target": "esnext",
-    "moduleResolution": "nodenext",
-    "module": "nodenext",
-    "strict": true,
-    "sourceMap": true,
-    "esModuleInterop": true,
-    "declaration": true,
+    
+    /* Configuración de Decoradores para Sequelize */
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+
+    /* Estrictez y Tipado */
+    "strict": true,
+    "esModuleInterop": true,
+    "sourceMap": true,
+    "declaration": true,
+    "skipLibCheck": true
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

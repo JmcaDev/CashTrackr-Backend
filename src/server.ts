@@ -8,10 +8,10 @@ import authRouter from './routes/authRouter.js'
 async function connectDB() {
   try {
     await db.authenticate()
-    db.sync()
+    await db.sync()
     console.log(colors.cyan('Conexión exitosa a la DB'))
   } catch (error) {
-    console.log(colors.bgRed('Fallo la Conexión a la DB'))
+    console.log(colors.bgRed('Error al connectar a la base de datos'))
   }
 }
 connectDB()
